@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>cyz</title>
+    <!-- Sets the .dark class before first paint, to avoid a flash. Mirrors src/lib/theme.ts. -->
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("cyz-theme");
+          const dark =
+            stored === "dark" ||
+            ((stored === null || stored === "system") &&
+              matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript.</noscript>
+  </body>
+</html>
