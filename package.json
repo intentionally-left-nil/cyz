@@ -22,7 +22,8 @@
     "check": "pnpm run lint && pnpm run typecheck && pnpm run coverage",
     "ci": "pnpm run check && pnpm run build",
     "deploy": "wrangler deploy",
-    "cf-preview": "wrangler dev"
+    "cf-preview": "wrangler dev",
+    "mock:omlx": "node mock-omlx/server.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
