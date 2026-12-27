@@ -1,14 +1,16 @@
 import { createBrowserRouter, createMemoryRouter, type RouteObject } from "react-router";
-import { Home } from "@/routes/Home";
+import { Admin } from "@/routes/Admin";
 import { Layout } from "@/routes/Layout";
 import { NotFound } from "@/routes/NotFound";
+import { Setup } from "@/routes/Setup";
 
 export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
     children: [
-      { index: true, Component: Home },
+      { index: true, Component: Setup },
+      { path: "admin", Component: Admin },
       { path: "*", Component: NotFound },
     ],
   },
